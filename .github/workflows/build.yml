@@ -1,0 +1,12 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  exe:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: gcc spendsmart.c -o spendsmart.exe -static
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SpendSmart
+          path: spendsmart.exe
